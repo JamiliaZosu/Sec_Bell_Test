@@ -1,0 +1,33 @@
+bell_01:
+  module: "智能门铃-联动警告"
+  title: "触发抓拍和app强推送功能验证"
+  setup:
+    battery_enough: true
+    app_logged_in: true
+    is_online: true
+  input:
+    distance_meters: 2
+  expected:
+    indicator_light: "BLINKING"
+    video_duration: 15
+    app_note_title: "您的门铃检测有人经过"
+
+bell_02:
+  module: "智能门铃-固件升级"
+  title: "在门铃固件升级的时候突然断电的容错和恢复测试"
+  setup:
+    is_online: true
+    firmware_version: "v1.0.0"
+  input:
+    power_cutoff_at: 50
+  expected:
+    final_version: "v1.0.0"
+    is_online: true
+
+bell_03:
+  module: "智能门铃-网络管理"
+  title: "门铃断网后 App 状态同步及网络恢复后自动重连测试"
+  setup:
+    is_online: true
+  expected:
+    is_online: true
